@@ -5,7 +5,7 @@ import { useMotionPreference } from './motion/useMotionPreference';
 const columns = 200;
 const pitch = 6;
 const side = columns * pitch;
-const reach = 21;
+const springRate = 11;
 type Dot = { dx: number; dy: number; vx: number; vy: number };
 
 // One radius per cell from the original SVG. Keep only moving dots in the simulation.
@@ -34,9 +34,9 @@ function animate(canvas: HTMLCanvasElement, radii: Uint8Array) {
   const moving = new Map<number, Dot>();
   let frame = 0;
   let previous = 0;
-  let pointer: {x:number; y:number} | undefined;
+  let pointer: {x:number; y:number; reach:number} | undefined;
 
-  function scatter(x: number, y: number) {
+  function scatter(x: number, y: number, reach: number) {
     for (let row=Math.max(0,Math.floor(y-reach)); row<Math.min(columns,y+reach); row++) {
       for (let col=Math.max(0,Math.floor(x-reach)); col<Math.min(columns,x+reach); col++) {
         const i = row*columns+col;
@@ -45,10 +45,11 @@ function animate(canvas: HTMLCanvasElement, radii: Uint8Array) {
         const distance = Math.hypot(u,v);
         if (distance >= reach) continue;
         const angle = Math.atan2(v,u) + (Math.random()-.5)*1.65;
-        const speed = (150+Math.random()*240)*(1-distance/reach)**2;
+        const speed = (100+Math.random()*165)*(1-distance/reach)**2;
         const state = moving.get(i) ?? {dx:0,dy:0,vx:0,vy:0};
-        state.vx = Math.cos(angle)*speed;
-        state.vy = Math.sin(angle)*speed;
+        // Offset repeated impulses so slow swipes cannot push dots indefinitely.
+        state.vx = Math.cos(angle)*speed - springRate*state.dx;
+        state.vy = Math.sin(angle)*speed - springRate*state.dy;
         moving.set(i,state);
       }
     }
@@ -58,11 +59,11 @@ function animate(canvas: HTMLCanvasElement, radii: Uint8Array) {
     const seconds = Math.min(.04,Math.max(0,(now-previous)/1000));
     previous = now;
     if (pointer) {
-      scatter(pointer.x,pointer.y);
+      scatter(pointer.x,pointer.y,pointer.reach);
       pointer = undefined;
     }
     // Exact critically damped spring step keeps the return smooth across frame rates.
-    const k = 23, decay = Math.exp(-k*seconds);
+    const k = springRate, decay = Math.exp(-k*seconds);
     ctx.drawImage(still,0,0);
     ctx.fillStyle = 'white';
     ctx.beginPath();
@@ -86,7 +87,11 @@ function animate(canvas: HTMLCanvasElement, radii: Uint8Array) {
 
   const move = (e: PointerEvent) => {
     const box = canvas.getBoundingClientRect();
-    pointer = {x:(e.clientX-box.left)*columns/box.width, y:(e.clientY-box.top)*columns/box.height};
+    pointer = {
+      x: (e.clientX-box.left)*columns/box.width,
+      y: (e.clientY-box.top)*columns/box.height,
+      reach: e.pointerType === 'touch' ? 34 : 26,
+    };
     if (!frame) {
       previous = performance.now()-16;
       frame = requestAnimationFrame(tick);
