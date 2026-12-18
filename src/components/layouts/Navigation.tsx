@@ -17,6 +17,28 @@ const Navigation = () => {
   const [currentTime, setCurrentTime] = useState<Date | null>(null);
   const { persona, setPersona } = usePersona();
 
+  const [section, setSection] = useState('/');
+  const activePath = pathname === '/' ? section : pathname;
+  useEffect(() => {
+    if (pathname !== '/') return;
+    const chapters = Array.from(document.querySelectorAll<HTMLElement>('main > div > section[id]'));
+    const update = () => {
+      let current = '/';
+      for (const chapter of chapters) {
+        if (chapter.getBoundingClientRect().top > window.innerHeight * 0.35) break;
+        if (chapter.id !== 'home') current = chapter.id === 'services' ? '/projects' : '/' + chapter.id;
+      }
+      setSection(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [pathname]);
+
   const navItems = [
     { path: '/', icon: Home, label: 'Home', color: 'text-neon-green' },
     { path: '/about', icon: User, label: 'About', color: 'text-neon-blue' },
@@ -104,12 +126,18 @@ const Navigation = () => {
   };
 
   const handleNavigation = (path: string) => {
-    router.push(path);
+    const target = path === '/' ? 'home' : path.slice(1);
+    if (pathname === '/' && document.getElementById(target)) {
+      if (window.location.hash === '#' + target) document.getElementById(target)?.scrollIntoView();
+      else window.location.hash = target;
+    } else {
+      router.push(path);
+    }
     setIsOpen(false);
   };
 
   // Command-style route label: "/" -> "~/", "/projects" -> "~/projects"
-  const routeLabel = `~${pathname === '/' ? '/' : pathname}`;
+  const routeLabel = '~' + activePath;
   const clock = currentTime?.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   return (
@@ -149,7 +177,7 @@ const Navigation = () => {
                 </span>
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
-                    key={pathname}
+                    key={activePath}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -216,7 +244,7 @@ const Navigation = () => {
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center gap-2">
               {navItems.map((item, index) => {
-                const isActive = item.path === '/' ? pathname === '/' : pathname.startsWith(item.path);
+                const isActive = item.path === '/' ? activePath === '/' : activePath.startsWith(item.path);
                 const Icon = item.icon;
 
                 return (
@@ -332,7 +360,7 @@ const Navigation = () => {
 
               <div className="space-y-2">
                 {navItems.map((item, index) => {
-                  const isActive = item.path === '/' ? pathname === '/' : pathname.startsWith(item.path);
+                  const isActive = item.path === '/' ? activePath === '/' : activePath.startsWith(item.path);
                   const Icon = item.icon;
 
                   return (

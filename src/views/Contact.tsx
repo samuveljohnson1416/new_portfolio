@@ -38,6 +38,10 @@ function ChennaiTime() {
 }
 
 export default function Contact() {
+  return <ContactContent />;
+}
+
+export function ContactContent({ embedded = false }: { embedded?: boolean }) {
   const [status, setStatus] = useState('');
   useEffect(() => {
     if (!status) return;
@@ -55,12 +59,12 @@ export default function Contact() {
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden px-4 py-16">
-      <AnimatedBackground />
+    <div className={embedded ? undefined : "min-h-screen relative overflow-hidden px-4 py-16"}>
+      {!embedded && <AnimatedBackground />}
       <div className={styles.contact}>
-        <h1 className="text-3xl md:text-4xl font-display font-bold text-center">
+        {!embedded && <h1 className="text-3xl md:text-4xl font-display font-bold text-center">
           <span className="text-neon-green">{'<'}</span>Contact<span className="text-neon-green">{'/>'}</span>
-        </h1>
+        </h1>}
         <p className="text-center text-gray-300 text-sm mt-4 mb-10">
           Available for freelance projects and full-time roles.
         </p>

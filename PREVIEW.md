@@ -1,6 +1,6 @@
 # Portfolio preview
 
-Use npm ci and npm run dev. The original terminal homepage is at / with services and the technology list below the social links. All the original detail routes remain. The original seven local edits are the base of this preview.
+Use npm ci and npm run dev. The scroll-test homepage connects the introduction, About, selected projects, services, resume and contact. Standalone detail routes remain available.
 
 ## Visit alerts
 
@@ -10,6 +10,6 @@ The client attempts once per visible tab session, skips Global Privacy Control, 
 
 ## Interaction review
 
-Use Ctrl+K or Command+K to run services and skills. Try the audience picker and the links in the services section. The original magnetic buttons use bounded spring motion inspired by Rune and scale around the press point. The Matrix background stops when hidden or outside the viewport.
+Use Ctrl+K or Command+K to run services and skills. Try the section navigation, project links and resume chooser. The original magnetic buttons use bounded spring motion inspired by Rune and scale around the press point. The Matrix background stops when hidden or outside the viewport.
 
-For browser regression checks, run the alert-enabled local build on 127.0.0.1 port 4199, install Python Playwright and Chromium, and run python preview-check.py .next/cache/review. Visit alerts and GitHub calls are mocked.
+For browser regression checks, run the alert-enabled local build on 127.0.0.1 port 4201, install Python Playwright and Chromium, and run python preview-check.py .next/cache/review. Visit alerts and GitHub calls are mocked.

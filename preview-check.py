@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 import sys
 from pathlib import Path
 
-base = 'http://127.0.0.1:4199'
+base = 'http://127.0.0.1:4201'
 out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as pw:
@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     for width in [1440, 390, 798, 768, 320]:
         page = browser.new_page(viewport=dict(width=width, height=734 if width == 798 else 920),
                                 reduced_motion='reduce' if width == 320 else 'no-preference')
-        page.set_default_timeout(6000)
+        page.set_default_timeout(10000)
         errors, alerts = [], []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.route('**/api/visit', lambda r: (alerts.append(r.request.method), r.fulfill(status=204)))
@@ -22,14 +22,21 @@ with sync_playwright() as pw:
         page.goto(base, wait_until='networkidle')
         print(width, page.locator('h1').first.inner_text(), errors, flush=True)
         page.screenshot(path=out/f'home-{width}.png',full_page=True)
-        assert 'Samuvel Johnson' in page.locator('h1').first.inner_text()
+        assert 'Samuvel Johnson' in ' '.join(page.locator('h1').first.inner_text().split())
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         main = page.locator('main')
         assert "Who's visiting?" not in main.inner_text()
         for label in ['Recruiter', 'Client', 'Student']:
             assert main.get_by_role('button', name=label, exact=True).count() == 0
-        for label in ['View resume', 'Read case studies', 'Contact me']:
+        for label in ['View resume', 'Read case studies']:
             assert main.get_by_role('button', name=label, exact=True).is_visible()
+        assert main.get_by_role('link', name='Contact me').is_visible()
+        assert main.locator('#projects article').count() == 3
+        page.get_by_role('button', name='Read case studies').click()
+        page.wait_for_url('**/#projects')
+        page.wait_for_function("document.getElementById('projects').getBoundingClientRect().top < 100")
+        heading = main.locator('#projects h2')
+        assert 64 <= heading.bounding_box()['y'] < 240
         page.keyboard.press('Control+k')
         command = page.locator('dialog input')
         for name, result in [('services','Cybersecurity solutions'),('skills','FastAPI')]:
