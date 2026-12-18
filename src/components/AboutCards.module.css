@@ -1,0 +1,67 @@
+.card {
+  display: grid;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  perspective: 1100px;
+  border-radius: .5rem;
+}
+.face {
+  grid-area: 1 / 1;
+  pointer-events: none;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  min-height: 11rem;
+  border-radius: inherit;
+  background: #1a1a1a;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  backface-visibility: hidden;
+  transition: transform 260ms cubic-bezier(.45, -.06, .3, 1.06), border-color 150ms;
+}
+.face:first-child {
+  grid-template-rows: auto 1fr;
+  background: linear-gradient(115deg, #1a1a1a 55%, color-mix(in srgb, currentColor 7%, #1a1a1a));
+}
+.face:first-child > :last-child { align-self: center; max-width: 26ch; text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+.face:last-child { transform: rotateY(180deg); }
+.card[aria-pressed=true] .face:first-child { transform: rotateY(-180deg); }
+.card[aria-pressed=true] .face:last-child { transform: rotateY(0deg); }
+
+.face svg { transition: transform 230ms ease-out; }
+.card[aria-pressed=true] .face > span:first-child > span:last-child svg { transform: rotate(-28deg); }
+}
+.card:hover .face, .card:focus-visible .face { border-color: currentColor; }
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .375rem;
+  min-height: 44px;
+  padding: .5rem;
+  font-size: .8rem;
+  position: relative;
+  padding-inline: 1.25rem;
+  text-wrap: balance;
+  line-height: 1.45;
+  color: #00ff88;
+  background: #00ff8811;
+  border: 1px solid #00ff8833;
+  border-radius: .5rem;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+.choice svg { position: absolute; left: .25rem; }
+.choice:hover { border-color: #00ff88; }
+.choice[aria-pressed=true] { color: #0a0a0a; background: #00ff88; font-weight: inherit; }
+.example { animation: show 170ms ease-out; }
+@keyframes show { from { opacity: .4; transform: translateY(4px); } }
+@media (max-width: 370px) {
+  .choice { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face { transition: none; }
+  .face[aria-hidden=true] { visibility: hidden; }
+  .example { animation: none; }
+}

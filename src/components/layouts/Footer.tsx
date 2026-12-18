@@ -7,6 +7,7 @@ const Footer = () => (
     <div className="max-w-6xl mx-auto flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
       <p>© {new Date().getFullYear()} Samuvel Johnson</p>
       <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+        <Link href="/#services" className={linkClass}>Services</Link>
         <Link href="/notes" className={linkClass}>Notes</Link>
         <Link href="/colophon" className={linkClass}>How this site is built</Link>
         <a

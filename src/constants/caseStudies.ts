@@ -17,6 +17,82 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'pixelpet-focus',
+    title: 'PixelPet Focus',
+    summary:
+      'A 115 KB native desktop companion — no installer, no SDK, no network — that walks your taskbar, closes your doomscrolling tabs, and hooks into your coding agents.',
+    context: 'Personal project — Windows (C# / raw Win32 + GDI) & Mac (Swift / AppKit)',
+    problem:
+      'Most productivity tools are web wrappers with megabyte runtimes. The challenge was to build a fully animated, physics-driven desktop pet with focus enforcement, coding-agent awareness, and a personal memory system — using nothing but the APIs that ship with the OS itself.',
+    approach: [
+      {
+        title: 'Zero-dependency binary',
+        detail:
+          'The Windows build is a single ~9,000-line C# 5 file compiled with csc.exe — the compiler already on every Windows PC. No NuGet, no .NET SDK, no installer. The Mac build is three Swift files using only Apple frameworks. The resulting .exe is 115 KB and uses ~4 MB of RAM.',
+      },
+      {
+        title: 'Raw Win32 and GDI rendering',
+        detail:
+          'Every pixel — sprite sheets, animations, UI overlays — is painted with GDI calls directly to a layered window (WS_EX_LAYERED + UpdateLayeredWindow). No WinForms, WPF, or WebView involved. Physics (gravity, throwing, bouncing) runs in a 60 Hz game loop against real monitor geometry.',
+      },
+      {
+        title: 'Doomscroll patrol via UI Automation',
+        detail:
+          'The pet reads the active browser URL bar through Microsoft UI Automation — no browser extension required. Per-site grace timers are configurable in plain text; when a site overstays its welcome the pet walks over, renders a countdown, and closes the tab via SendMessage.',
+      },
+      {
+        title: 'Coding-agent integration',
+        detail:
+          'Process-name polling detects Claude Code, Gemini CLI, Antigravity, Cursor, Windsurf, and Codex. On detection the pet equips a tiny laptop sprite and switches to a "coding mode" animation, giving passive feedback that an agent is running without interrupting flow.',
+      },
+      {
+        title: 'Privacy by architecture',
+        detail:
+          'There is no networking code in the binary — not even a dormant socket. No keyboard hook is installed; clipboard text is processed in-memory only and never written to disk. All state (XP, memories, config) lives in plain-text files the user can read or delete at any time.',
+      },
+    ],
+    challenge: {
+      title: 'Physics + layered windows without a game engine',
+      detail:
+        'A layered window must be re-composited every frame with a new HBITMAP. Getting gravity, window-riding, and screen-edge climbing to feel natural — while keeping CPU below 1% in idle — required a tight dirty-rect diffing strategy and careful GDI object lifecycle management to avoid handle leaks over days-long sessions.',
+    },
+    result:
+      'Ships as a single .exe (Windows) or universal .app (Mac, Apple Silicon + Intel). CI on GitHub Actions builds, self-tests, and publishes releases automatically on every v* tag. The MIT-licensed source is public and compiles on a stock Windows PC in under two seconds.',
+    stack: ['C# 5', 'Win32 API', 'GDI', 'UI Automation', 'Swift', 'AppKit', 'Core Audio', 'AppleScript', 'GitHub Actions'],
+    github: 'https://github.com/samuveljohnson1416/pixelpet',
+    live: 'https://samuveljohnson1416.github.io/pixelpet/',
+  },
+  {
+    slug: 'decidr-multi-agent',
+    title: 'Decidr — Multi-Agent Decision Platform',
+    summary:
+      'A multi-agent decision-support platform with Academic, Fitness, Recovery, and Scheduling agents coordinated via Agent2Agent protocols to build feasible life plans.',
+    context: 'Personal project — FastAPI, Next.js, Agent2Agent Communication, Vercel',
+    problem:
+      'Balancing heavy academic exam schedules, training regimes, sleep deficits, and limited calendar slots causes chronic burnout when handled manually or with uncoordinated apps.',
+    approach: [
+      {
+        title: 'Agent2Agent protocol coordination',
+        detail:
+          'Specialist agents (Academic, Fitness, Recovery, Scheduling) negotiate trade-offs through an Agent2Agent communication protocol using discoverable Agent Cards and explicit capability schemas.',
+      },
+      {
+        title: 'Deterministic conflict-resolution engine',
+        detail:
+          'Resolves cross-domain conflicts using quantifiable variables: exam urgency scores, athletic training fatigue, sleep debt, and available time windows, rather than unpredictable LLM hallucinations.',
+      },
+      {
+        title: 'Hybrid persistence & production guardrails',
+        detail:
+          'Built with SQLite for fast local development and seamless Supabase migration in production, backed by automated backend test suites and frontend strict type checking.',
+      },
+    ],
+    result:
+      'Deployed on Vercel with a responsive Next.js frontend, end-to-end type safety, and real-time multi-agent negotiation logs.',
+    stack: ['Python', 'FastAPI', 'Next.js', 'TypeScript', 'Agent2Agent', 'Supabase', 'SQLite', 'Tailwind CSS', 'Vercel'],
+    github: 'https://github.com/samuveljohnson1416/decidr',
+  },
+  {
     slug: 'health-diagnostics-ai',
     title: 'Health Diagnostics AI Agent',
     summary:

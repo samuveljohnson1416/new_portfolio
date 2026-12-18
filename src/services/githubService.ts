@@ -64,15 +64,10 @@ export function fetchGitHubRepositories(force = false): Promise<GitHubRepo[]> {
 
 async function requestGitHubRepositories(): Promise<GitHubRepo[]> {
   try {
-    const token = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
     const headers: HeadersInit = {
       'Accept': 'application/vnd.github.v3+json',
     };
 
-    // Add authorization if token is available (increases rate limit)
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
 
     const response = await fetch(
       `${GITHUB_API_BASE}/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`,
@@ -215,10 +210,10 @@ export async function getAllProjects(force = false): Promise<ProjectData[]> {
 export async function getProjectCount(): Promise<string> {
   try {
     const repos = await fetchGitHubRepositories();
-    return `${repos.length}+`;
+    return String(repos.length);
   } catch (error) {
     console.error('Error fetching project count:', error);
-    return '6+'; // Fallback value
+    return '—';
   }
 }
 
@@ -227,14 +222,10 @@ export async function getProjectCount(): Promise<string> {
  */
 export async function getRateLimit(): Promise<any> {
   try {
-    const token = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
     const headers: HeadersInit = {
       'Accept': 'application/vnd.github.v3+json',
     };
 
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
 
     const response = await fetch(`${GITHUB_API_BASE}/rate_limit`, { headers });
     return await response.json();

@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useSyncExternalStore } from 'react';
 
-/**
- * True when nonessential JS motion should be skipped. Reports "reduce" until
- * hydration so the first client render matches the prerendered HTML.
- */
+const query = '(prefers-reduced-motion: reduce)';
+function subscribe(update: () => void) {
+  const media = window.matchMedia(query);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
+}
+
+// Keep the first client render consistent with static HTML.
 export function useMotionPreference() {
-  const prefersReducedMotion = useReducedMotion();
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
-  return !hydrated || prefersReducedMotion === true;
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => true);
 }

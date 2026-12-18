@@ -11,12 +11,12 @@ const LIGHTHOUSE = {
 };
 
 const STACK: [string, string][] = [
-  ['Next.js 14', 'App Router with static export: every page is prerendered HTML, no server needed'],
+  ['Next.js 14', 'Prerendered pages with an optional server endpoint for visit notifications'],
   ['React 18 + TypeScript', 'strict mode, no unused code allowed by the build'],
   ['Tailwind CSS', 'the neon palette lives in one config file'],
-  ['Framer Motion', 'every duration and easing comes from one shared token file'],
+  ['Framer Motion', 'shared timing settings for page entrances and interactive controls'],
   ['GitHub REST API', 'the projects page lists my repositories live'],
-  ['EmailJS', 'the contact form sends mail without a backend'],
+  ['Contact', 'direct email and profile links with no message processing on this site'],
 ];
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -56,7 +56,7 @@ const Colophon = () => (
         </dl>
       </Section>
 
-      <Section title="Lighthouse">
+      <Section title="Previous Lighthouse results">
         <div className="overflow-x-auto">
           <table className="w-full text-left font-mono text-sm">
             <thead className="text-gray-400">
@@ -84,22 +84,30 @@ const Colophon = () => (
           </table>
         </div>
         <p className="mt-4 text-gray-300 leading-relaxed">
-          Measured {LIGHTHOUSE.date} on the production build. The mobile paint time is a deliberate trade-off: the
-          hero waits for the one-time boot screen that loads fonts and GitHub data. Returning visitors in the same tab
-          skip it.
+          Measured on {LIGHTHOUSE.date}. These scores describe the production homepage at that time.
         </p>
       </Section>
 
       <Section title="Performance">
         <List
           items={[
-            'Every page is static HTML, so the first paint does not wait for a server.',
+            'Pages are prerendered so the browser can show content as it loads.',
             'Fonts are self-hosted through next/font, which keeps layout shift near zero.',
             'The boot screen, homepage and projects page share a single GitHub request per page load.',
-            'The animated background renders fewer elements on phones and nothing at all for reduced-motion visitors.',
+            'Background motion pauses in hidden tabs and offscreen. Phones render fewer particles.',
           ]}
         />
       </Section>
+
+      {process.env.NEXT_PUBLIC_VISIT_ALERTS === '1' && (
+        <Section title="Visit notifications">
+          <p className="text-gray-300 leading-relaxed">
+            This site uses session storage to send a visit notification once per tab session.
+            The message contains no visitor details. Do Not Track and Global Privacy Control
+            disable the notification.
+          </p>
+        </Section>
+      )}
 
       <Section title="Accessibility">
         <List
@@ -107,7 +115,6 @@ const Colophon = () => (
             'Reduced-motion settings are respected in CSS and in JavaScript: no boot screen, no loops, no count-up, content shown immediately.',
             'Every control works from the keyboard with a visible focus ring. Escape closes the menu and the terminal.',
             'The terminal is a native <dialog>, so focus is trapped while it is open and returns where it was when it closes. Tab only autocompletes when there is text to complete.',
-            'Text meets WCAG AA contrast (4.5:1). An audit caught dim grey labels below that, and they were fixed.',
           ]}
         />
       </Section>

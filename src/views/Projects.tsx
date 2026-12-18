@@ -5,10 +5,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, Folder, Star, Filter, Search, RefreshCw, AlertCircle } from 'lucide-react';
 import { getAllProjects, ProjectData } from '../services/githubService';
 import AnimatedBackground from '../components/shared/AnimatedBackground';
-import { usePersona } from '../context/PersonaContext';
+import { usePersona, PERSONAS } from '../context/PersonaContext';
 import { duration, listItem } from '../components/motion/motionConfig';
-import { caseStudies } from '../constants/caseStudies';
-import Link from 'next/link';
+
 
 
 const Projects = () => {
@@ -17,7 +16,7 @@ const Projects = () => {
   const [projects, setProjects] = useState<ProjectData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const { persona, getRecommendation } = usePersona();
+  const { persona, setPersona, getRecommendation } = usePersona();
 
   // Fetch projects from GitHub on component mount
   useEffect(() => {
@@ -89,8 +88,6 @@ const Projects = () => {
     searchTerm && `--grep="${searchTerm}"`,
     `--sort=${persona.toLowerCase()}`,
   ].filter(Boolean).join(' ');
-  // New key per query: the grid remounts and each card animates exactly once per update.
-  const gridKey = `${filter}|${searchTerm}|${persona}`;
   const cardHover = 'transition-[border-color,box-shadow] duration-200 hover:shadow-[0_0_24px_rgba(0,255,136,0.18)]';
 
   return (
@@ -101,12 +98,12 @@ const Projects = () => {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: duration.enter }}
           className="text-center mb-16"
         >
           <motion.div
             whileHover={{ scale: 1.1, rotate: 360 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: duration.enter }}
             className="mb-6 p-4 bg-dark-card border border-neon-green/30 rounded-full w-20 h-20 mx-auto flex items-center justify-center"
           >
             <Folder className="text-neon-green" size={32} />
@@ -144,37 +141,29 @@ const Projects = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            key={persona}
             className="mb-8 p-4 bg-neon-green/5 border border-neon-green/20 rounded-lg text-center font-mono text-sm text-gray-300"
           >
-            <span className="text-neon-green font-bold">MODE: {persona}</span> — {getRecommendation()}
+            <span className="hidden xl:inline text-neon-green font-bold">MODE: {persona}</span>
+            <select
+              aria-label="Viewing mode"
+              className="xl:hidden min-h-[44px] bg-dark-card text-neon-green rounded px-2"
+              value={persona}
+              onChange={event => {
+                const selected = PERSONAS.find(mode => mode.id === event.target.value);
+                if (selected) setPersona(selected.id);
+              }}
+            >
+              {PERSONAS.map(mode => <option key={mode.id} value={mode.id}>{mode.label}</option>)}
+            </select> — {getRecommendation()}
           </motion.div>
         </motion.div>
 
-        {/* Case studies: hand-written deep dives, shown before the auto-fetched repos */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-display font-semibold mb-6">Case studies</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {caseStudies.map((study) => (
-              <Link
-                key={study.slug}
-                href={`/projects/${study.slug}`}
-                className="group flex flex-col bg-dark-card border border-neon-green/20 rounded-lg p-6 hover:border-neon-green/60 hover:-translate-y-1 transition-[border-color,box-shadow,transform] duration-200 hover:shadow-[0_0_24px_rgba(0,255,136,0.18)]"
-              >
-                <h3 className="text-xl font-display font-semibold text-neon-green">{study.title}</h3>
-                <p className="mt-2 text-xs font-mono text-gray-400">{study.context}</p>
-                <p className="mt-3 text-sm text-gray-300 leading-relaxed flex-1">{study.summary}</p>
-                <span className="mt-4 text-sm font-mono text-neon-green group-hover:underline">Read case study</span>
-              </Link>
-            ))}
-          </div>
-        </section>
 
         {/* Filters and Search */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: duration.enter, delay: 0.05 }}
           className="mb-12 space-y-4"
         >
           {/* Header with Clear Filters */}
@@ -274,11 +263,10 @@ const Projects = () => {
           </motion.div>
         )}
 
-        {/* Project grids — keyed by query so filter changes replay one short stagger */}
+        {/* Project grids — keep matching cards mounted during searches */}
         <AnimatePresence mode="wait">
           {!loading && (
             <motion.div
-              key={gridKey}
               initial="hidden"
               animate="visible"
               exit={{ opacity: 0, transition: { duration: duration.fast / 2 } }}
@@ -488,7 +476,7 @@ const Projects = () => {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
+          transition={{ duration: duration.enter, delay: 0.05 }}
           className="text-center mt-16"
         >
           <p className="text-gray-400 font-mono mb-6">

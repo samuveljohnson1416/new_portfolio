@@ -461,6 +461,7 @@ textarea:focus-visible {
 
 /* Reduced motion for accessibility */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *,
   *::before,
   *::after {

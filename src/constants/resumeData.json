@@ -1,78 +1,149 @@
 {
+    "basics": {
+        "name": "Samuvel Johnson J",
+        "label": "Full-Stack AI Engineer",
+        "email": "samuveljohnson.cv@gmail.com",
+        "phone": "+91 9489322076",
+        "location": "Chennai, Tamil Nadu, India",
+        "website": "https://sj1417.vercel.app",
+        "github": "https://github.com/samuveljohnson1416",
+        "linkedin": "https://www.linkedin.com/in/samuvel-johnson",
+        "summary": "B.Tech IT, LICET Chennai. Built and deployed a multi-agent AI health-report interpretation platform (FastAPI, Groq, Docker, Render) and a native cross-platform desktop productivity tool (C#/Win32, Swift/AppKit). Infosys AI Engineer Intern."
+    },
     "experience": [
         {
-            "title": "AI Software Developer Intern (Project-Based)",
-            "company": "Multi-Model AI Agent – Automated Health Diagnostics",
-            "period": "13-12-2025 to 13-02-2026",
-            "location": "Virtual",
-            "description": "Developed an intelligent multi-model AI system for automated blood report analysis and personalized health recommendations. Designed end-to-end workflows to extract, validate, analyze, and synthesize medical data using multiple AI models, focusing on accuracy, interpretability, and real-world usability. AI_Design and Implementation of…",
+            "title": "AI Engineer Intern",
+            "company": "Infosys Springboard",
+            "period": "12/2025 – 02/2026",
+            "location": "Remote",
+            "description": "Built a multi-agent health-report platform extracting 30+ blood parameters via a 3-tier OCR pipeline, deployed on Render via Docker. Worked on multi-model orchestration and intent inference to generate automated insights and recommendations.",
             "achievements": [
-                "Built a complete pipeline to ingest blood reports from PDF, image, and structured formats",
-                "Implemented parameter interpretation to classify medical values as normal, high, or low",
-                "Designed pattern recognition and risk assessment models for multi-parameter health analysis",
-                "Generated personalized, actionable health recommendations with medical disclaimers",
-                "Orchestrated multiple AI models into a unified, goal-oriented diagnostic workflow"
+                "Built a multi-agent health-report platform extracting 30+ blood parameters via a 3-tier OCR pipeline, deployed on Render via Docker",
+                "Worked on multi-model orchestration and intent inference to generate automated insights and recommendations",
+                "Engineered bounded tool-calling mechanisms and deterministic rule-based fallbacks for high clinical reliability"
             ],
             "technologies": [
-                "Python",
-                "Machine Learning",
+                "AI/ML",
                 "LLMs",
-                "OCR (PDF/Image Parsing)",
-                "Data Validation & Standardization",
-                "AI Workflow Orchestration"
+                "API Integration",
+                "Multi-Model Orchestration",
+                "Intent Inference",
+                "FastAPI",
+                "Docker"
             ]
         },
         {
             "title": "Software Developer Intern",
             "company": "Bluestock Fintech",
-            "period": "01-07-2025 to 31-08-2025",
-            "location": "virtual",
-            "description": "Developing full-stack IPO web applications using modern technologies. Creating responsive user interfaces and robust backend Rest APIs. Working with clients to deliver custom solutions.",
+            "period": "07/2025 – 08/2025",
+            "location": "Remote",
+            "description": "Developed frontend features for a web-based IPO application using React.js. Built reusable and responsive UI components for a better user experience. Integrated REST APIs to display real-time IPO data.",
             "achievements": [
-                "Built responsive IPO web applications",
-                "Implemented RESTful APIs with Node.js and Python Django",
-                "Developed interactive UIs using React and modern CSS",
-                "Integrated databases with PostgreSQL"
+                "Developed frontend features for a web-based IPO application using React.js",
+                "Built reusable and responsive UI components for a better user experience",
+                "Integrated REST APIs to display real-time IPO data",
+                "Added form validation and fixed React Hooks issues to improve application reliability"
             ],
             "technologies": [
-                "React",
-                "Node.js",
-                "Express",
-                "PostgreSQL",
+                "React.js",
+                "REST APIs",
                 "JavaScript",
-                "HTML/CSS"
+                "Form Validation",
+                "Postman",
+                "Git"
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "title": "Multi-Agent Health Report Analysis Platform",
+            "context": "Infosys Springboard Internship",
+            "period": "12/2025 – 02/2026",
+            "description": "Built a 6-agent FastAPI pipeline with bounded tool-calling (6 rounds), parallel Diagnosis/Risk/Nutrition agents, and rule-based fallbacks when no LLM responds. Deployed on Render via Docker with API-key auth and slowapi rate limiting. Engineered a 3-tier OCR chain (Groq vision → NVIDIA Nemotron → Tesseract/OpenCV) extracting 30+ blood parameters from PDFs, scans, and phone photos with age/gender-adjusted reference validation.",
+            "achievements": [
+                "Built a 6-agent FastAPI pipeline with bounded tool-calling (6 rounds), parallel Diagnosis/Risk/Nutrition agents, and rule-based fallbacks",
+                "Deployed on Render via Docker with API-key auth and slowapi rate limiting",
+                "Engineered a 3-tier OCR chain (Groq vision → NVIDIA Nemotron → Tesseract/OpenCV) extracting 30+ blood parameters with age/gender-adjusted reference validation"
+            ],
+            "technologies": [
+                "FastAPI",
+                "Groq LLMs",
+                "NVIDIA Nemotron",
+                "Tesseract",
+                "OpenCV",
+                "Docker",
+                "Render",
+                "Pydantic"
+            ]
+        },
+        {
+            "title": "PixelPet Productivity Companion",
+            "context": "Native Desktop Application",
+            "period": "09/2026",
+            "description": "Built a cross-platform productivity companion for Windows via C# Win32/GDI, featuring focus timers, doomscrolling control, reminders, clipboard tools, and global hotkeys. Integrated Claude Code, Codex, Gemini CLI, Cursor, Windsurf, and Antigravity hooks; optimized the Windows executable to approximately 115 KB with 3–5 MB memory usage.",
+            "achievements": [
+                "Constructed 115 KB single-binary Windows desktop pet using raw Win32 & GDI without external runtime dependencies",
+                "Implemented doomscroll patrol via UI Automation URL inspection with countdown enforcement and tab closing",
+                "Integrated active detection hooks for developer agents (Claude Code, Gemini CLI, Antigravity, Cursor, Windsurf)"
+            ],
+            "technologies": [
+                "C# 5",
+                "Win32 API",
+                "GDI",
+                "UI Automation",
+                "Swift",
+                "AppKit",
+                "GitHub Actions"
+            ]
+        },
+        {
+            "title": "Decidr — Multi-Agent Decision-Support Platform",
+            "context": "Decision Intelligence Platform",
+            "period": "09/2026",
+            "description": "Built a multi-agent FastAPI and Next.js decision-support platform with Academic, Fitness, Recovery, and Scheduling agents coordinated through Agent2Agent communication to generate feasible study, training, and recovery plans. Deployed on Vercel. Applied deterministic conflict-resolution and trade-off engines using exam pressure, training plans, sleep, fatigue, and available time, with SQLite development storage, Supabase migration support, discoverable Agent Cards, backend tests, frontend type checking, and production build validation.",
+            "achievements": [
+                "Coordinated Academic, Fitness, Recovery, and Scheduling agents via Agent2Agent protocol communication",
+                "Built deterministic trade-off resolution engine factoring exam urgency, athletic fatigue, sleep deficits, and time windows",
+                "Production build with discoverable Agent Cards, SQLite dev storage, Supabase production migration, and end-to-end typing"
+            ],
+            "technologies": [
+                "FastAPI",
+                "Next.js",
+                "Agent2Agent Protocols",
+                "Vercel",
+                "SQLite",
+                "Supabase",
+                "TypeScript",
+                "Tailwind CSS"
             ]
         }
     ],
     "education": [
         {
-            "degree": "Bachelor of Engineering in Information Technology",
-            "school": "Loyola ICAM college of Engineering and Technology",
-            "period": "2023 - 2027",
-            "location": "Nungambakkam,chennai,Tamil Nadu, India",
-            "gpa": "8.6/10.0",
-            "description": "Focused on software engineering, web development, and computer programming. Completed various projects in full-stack development.",
+            "degree": "B.Tech, Information Technology",
+            "school": "Loyola ICAM College of Engineering and Technology (LICET)",
+            "period": "08/2023 – 04/2027",
+            "location": "Chennai, Tamil Nadu, India",
+            "gpa": "8.5 (CGPA)",
+            "description": "Focused on software engineering, AI systems, and full-stack development. Active leader in college tech hackathons and technical symposiums.",
             "coursework": [
                 "Data Structures & Algorithms",
+                "Artificial Intelligence and Machine Learning",
+                "Operating Systems",
+                "Database Management Systems",
+                "Computer Networks",
                 "Software Engineering",
                 "Web Technologies",
-                "Object Oriented Programming",
-                "Operating Systems",
-                "Computer Networks",
-                "Database Management Systems",
-                "Operating Systems",
-                "OOPs",
-                "Theory of Computation",
-                "Artificial Intelligence and Machine Learning"
+                "Object Oriented Programming"
             ]
         },
         {
             "degree": "Higher Secondary Education",
-            "school": "St.Antony's Matric Higher Sec School",
-            "period": "2009 - 2023",
-            "location": "Neyveli",
-            "gpa": "89%",
-            "description": "Completed higher secondary education with strong academic performance, building foundation in mathematics, science, and computer studies.",
+            "school": "St. Antony's Matriculation Higher Secondary School",
+            "period": "06/2022 – 04/2023",
+            "location": "Neyveli, Tamil Nadu, India",
+            "gpa": "87%",
+            "description": "Completed higher secondary education with strong academic performance in mathematics, physics, and computer science.",
             "coursework": [
                 "Mathematics",
                 "Physics",
@@ -85,25 +156,18 @@
     ],
     "certifications": [
         {
-            "name": "MATLAB Onramp",
-            "issuer": "MathWorks",
-            "date": "20 November 2023",
-            "credentialId": "MATLAB-2023-001",
-            "link": "https://drive.google.com/file/d/1xfXdDyD1nTRxZEvRreGWD0aP_TZsy2AH/view?usp=sharing"
+            "name": "GitHub Foundations Badge",
+            "issuer": "GitHub",
+            "date": "1 June 2025",
+            "credentialId": "Valid until 1 June 2028",
+            "link": "https://credly.com/go/7hW9nuP3"
         },
         {
-            "name": "Simulink Onramp",
-            "issuer": "MathWorks",
-            "date": "14 March 2024",
-            "credentialId": "SIMULINK-2024-001",
-            "link": "#"
-        },
-        {
-            "name": "Python Basics Program",
-            "issuer": "SkillRack",
-            "date": "2023",
-            "credentialId": "SkillRack-2023",
-            "link": "https://drive.google.com/file/d/1cflZ3yDmwNkx6u9xpaHmfRppNCXCZZ1L/view?usp=sharing"
+            "name": "Artificial Intelligence Primer Certification",
+            "issuer": "Infosys Springboard",
+            "date": "17 June 2025",
+            "credentialId": "Verify at verify.onwingspan.com",
+            "link": "https://drive.google.com/file/d/1yKHMTCdygU6ZaaHrQrRJ72zduy_J3_QV/view?usp=sharing"
         },
         {
             "name": "Fundamentals of Statistics and Visualization in Python",
@@ -113,32 +177,11 @@
             "link": "https://drive.google.com/file/d/1XUI3Ilo8S2mMWPjAs-gH7IZQWzgIo_9e/view?usp=sharing"
         },
         {
-            "name": "Certificate of Appreciation - MAKE A DIFFERENCE CLUB",
-            "issuer": "Loyola-ICAM College of Engineering and Technology (LICET)",
-            "date": "6th & 13th November 2024",
-            "credentialId": "TECHATHON2K24",
-            "link": "https://drive.google.com/file/d/1io6RJoLGfMVjbwq8aQbfr6wYVMeQyOQz/view?usp=sharing"
-        },
-        {
             "name": "Two-day Drone Workshop",
             "issuer": "IIT-Madras in association with Entrench Electronics",
             "date": "22nd & 23rd February 2025",
             "credentialId": "EWS250",
             "link": "https://drive.google.com/file/d/190neDkMShh-cw1Zahd9g6IrpiGb0vhN2/view?usp=sharing"
-        },
-        {
-            "name": "AngularJS for Beginners: Getting Started",
-            "issuer": "Coursera Project Network",
-            "date": "3 June 2025",
-            "credentialId": "CNFVCT7X4KBZ",
-            "link": "https://coursera.org/verify/CNFVCT7X4KBZ"
-        },
-        {
-            "name": "GitHub Foundations Badge",
-            "issuer": "GitHub",
-            "date": "1 June 2025",
-            "credentialId": "Valid until 1 June 2028",
-            "link": "https://credly.com/go/7hW9nuP3"
         },
         {
             "name": "Prompt Engineering",
@@ -148,51 +191,90 @@
             "link": "https://drive.google.com/file/d/1hGHBGxqxR9v2NIFBxJASDQirWoyZTURN/view?usp=sharing"
         },
         {
-            "name": "Artificial Intelligence Primer Certification",
-            "issuer": "Infosys Springboard",
-            "date": "17 June 2025",
-            "credentialId": "Verify at verify.onwingspan.com",
-            "link": "https://drive.google.com/file/d/1yKHMTCdygU6ZaaHrQrRJ72zduy_J3_QV/view?usp=sharing"
+            "name": "MATLAB Onramp",
+            "issuer": "MathWorks",
+            "date": "20 November 2023",
+            "credentialId": "MATLAB-2023-001",
+            "link": "https://drive.google.com/file/d/1xfXdDyD1nTRxZEvRreGWD0aP_TZsy2AH/view?usp=sharing"
+        },
+        {
+            "name": "Python Basics Program",
+            "issuer": "SkillRack",
+            "date": "2023",
+            "credentialId": "SkillRack-2023",
+            "link": "https://drive.google.com/file/d/1cflZ3yDmwNkx6u9xpaHmfRppNCXCZZ1L/view?usp=sharing"
+        },
+        {
+            "name": "Certificate of Appreciation - MAKE A DIFFERENCE CLUB",
+            "issuer": "Loyola-ICAM College of Engineering and Technology (LICET)",
+            "date": "November 2024",
+            "credentialId": "TECHATHON2K24",
+            "link": "https://drive.google.com/file/d/1io6RJoLGfMVjbwq8aQbfr6wYVMeQyOQz/view?usp=sharing"
         }
     ],
     "skills": {
-        "Frontend": [
-            "React",
+        "Programming Languages": [
+            "Java",
+            "Python",
             "JavaScript",
+            "TypeScript",
+            "C#",
+            "SQL",
             "HTML",
-            "CSS",
-            "Responsive Design",
-            "vibecoding",
-            "Tailwind CSS",
-            "Figma",
-            "Canva"
+            "CSS"
+        ],
+        "AI / ML": [
+            "Google Gemini API",
+            "Groq LLMs",
+            "Multi-Agent Orchestration",
+            "Agent2Agent Protocols",
+            "OCR Pipelines",
+            "RAG",
+            "AI Workflow Automation"
+        ],
+        "Frontend": [
+            "Next.js",
+            "React.js",
+            "Streamlit",
+            "React Router",
+            "Tailwind CSS"
         ],
         "Backend": [
             "Node.js",
-            "Angular",
-            "Python"
+            "FastAPI",
+            "Spring Boot",
+            "Express.js"
         ],
-        "Database": [
-            "MongoDB",
-            "MySQL",
-            "Database Design",
+        "Databases": [
             "PostgreSQL",
-            "SQL"
+            "Supabase",
+            "MySQL",
+            "MongoDB",
+            "SQLite"
         ],
-        "Tools": [
+        "Cloud & Tools": [
+            "Docker",
+            "Render",
+            "Vercel",
+            "GitHub Actions",
             "Git",
             "GitHub",
-            "VS Code",
+            "Maven",
             "npm",
-            "Ai tools"
+            "Swagger"
         ],
-        "Other": [
-            "Problem Solving",
-            "Team Collaboration",
-            "Agile",
-            "Code Review",
-            "Testing",
-            "prompt engineering"
+        "Concepts": [
+            "CI Automation",
+            "Data Structures & Algorithms (DSA)",
+            "OOP",
+            "REST Architecture"
         ]
-    }
+    },
+    "achievements": [
+        "Team Lead in 3 of 7+ hackathons, owning role assignment & delivery",
+        "Conducted 2 drone workshops for college club",
+        "Conducted a code debugging event at Flair 2k25, LICET, 45+ participants",
+        "Cultural Coordinator, IT Department, LICET (department won the overall cup at college level)",
+        "Languages: English, Tamil, Hindi (basics)"
+    ]
 }

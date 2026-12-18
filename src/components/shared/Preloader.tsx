@@ -6,8 +6,8 @@ import { fetchGitHubRepositories } from '../../services/githubService';
 import { duration, ease } from '../motion/motionConfig';
 import { BOOTED_KEY } from '../../constants/boot';
 
-const MIN_VISIBLE_MS = 900;
-const TASK_TIMEOUT_MS = 3000;
+const MIN_VISIBLE_MS = 100;
+const TASK_TIMEOUT_MS = 150;
 
 const BootContext = createContext(true);
 /** False while the boot overlay covers the page; entrance animations wait for true. */
@@ -48,12 +48,12 @@ const Preloader = ({ children }: { children: ReactNode }) => {
     let cancelled = false;
     const fontsTask = withTimeout(document.fonts.ready).then(
       () => setFonts({ status: 'ok', text: 'fonts loaded' }),
-      () => setFonts({ status: 'warn', text: 'fonts slow, using fallback' }),
+      () => setFonts({ status: 'warn', text: 'using fallback fonts for now' }),
     );
     // The request keeps running after a timeout; Home and Projects pick it up when it lands.
     const githubTask = withTimeout(fetchGitHubRepositories()).then(
       (repos) => setGithub({ status: 'ok', text: `${repos.length} repositories fetched from github` }),
-      () => setGithub({ status: 'warn', text: 'github unreachable, continuing' }),
+      () => setGithub({ status: 'warn', text: 'continuing without repository data' }),
     );
     const minimum = new Promise((resolve) => setTimeout(resolve, MIN_VISIBLE_MS));
 

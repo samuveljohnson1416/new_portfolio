@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useEffect, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { useMotionPreference } from '../motion/useMotionPreference';
 
 const makeField = (isMobile: boolean) => ({
@@ -19,6 +19,15 @@ const makeField = (isMobile: boolean) => ({
 });
 
 const AnimatedBackground = () => {
+  const root = useRef<HTMLDivElement>(null);
+  const inView = useInView(root);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const update = () => setVisible(!document.hidden);
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
   const reduceMotion = useMotionPreference();
   // Random values are generated once after mount: stable for the component's
   // lifetime and never mismatched against the prerendered HTML.
@@ -28,10 +37,10 @@ const AnimatedBackground = () => {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div ref={root} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-transparent via-neon-green/5 to-transparent"></div>
 
-      {field && !reduceMotion && (
+      {field && visible && inView && !reduceMotion && (
         <>
           {/* Matrix-style falling code */}
           {field.matrixItems.map((item, i) => (

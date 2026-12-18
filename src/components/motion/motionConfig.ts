@@ -2,7 +2,7 @@ import type { Variants } from 'framer-motion';
 
 /** Shared timing tokens (seconds) and easing. Keep motion values here, not in pages. */
 export const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
-export const duration = { fast: 0.18, base: 0.32, enter: 0.48 };
+export const duration = { fast: 0.18, base: 0.2, enter: 0.22 };
 export const stagger = 0.04;
 const MAX_STAGGER_STEPS = 5;
 

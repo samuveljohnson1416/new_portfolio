@@ -3,14 +3,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname, useRouter } from 'next/navigation';
-import { Home, User, Folder, FileText, Mail, Menu, X, Code, Terminal } from 'lucide-react';
+import { Home, User, Folder, FileText, Mail, Menu, X, Minus, Maximize2, Minimize2, Code, Terminal } from 'lucide-react';
 import { usePersona, PERSONAS } from '../../context/PersonaContext';
 import { duration, stagger } from '../motion/motionConfig';
 import Shell from '../terminal/Shell';
 
 
 const Navigation = () => {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '/';
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -31,14 +31,21 @@ const Navigation = () => {
     };
 
     // Clock starts after mount so the prerendered HTML never holds a stale build-time value.
-    const tick = () => setCurrentTime(new Date());
+    let timer: number;
+    const tick = () => {
+      window.clearTimeout(timer);
+      if (document.hidden) return;
+      setCurrentTime(new Date());
+      timer = window.setTimeout(tick, 60000 - Date.now() % 60000);
+    };
     tick();
-    const timer = setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', tick);
 
     window.addEventListener('scroll', handleScroll);
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      clearInterval(timer);
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', tick);
     };
   }, []);
 
@@ -53,8 +60,29 @@ const Navigation = () => {
 
   // Command terminal: native <dialog> gives focus trapping, Escape-to-close and a backdrop for free.
   const terminalRef = useRef<HTMLDialogElement>(null);
-  const closeTerminal = () => terminalRef.current?.close();
+  const [expanded, setExpanded] = useState(false);
+  const [minimized, setMinimized] = useState(false);
+  const closeTerminal = () => {
+    setExpanded(false);
+    terminalRef.current?.close();
+  };
+  const controls = [
+    { label: 'Close terminal', color: 'bg-[#ff5f57]', Icon: X, action: closeTerminal },
+    {
+      label: 'Minimize terminal', color: 'bg-[#febc2e]', Icon: Minus,
+      action: () => {
+        terminalRef.current?.close();
+        setMinimized(true);
+      },
+    },
+    {
+      label: expanded ? 'Restore terminal size' : 'Expand terminal',
+      color: 'bg-[#28c840]', Icon: expanded ? Minimize2 : Maximize2,
+      action: () => setExpanded(value => !value),
+    },
+  ];
   const openTerminal = () => {
+    setMinimized(false);
     setIsOpen(false);
     terminalRef.current?.showModal();
     terminalRef.current?.querySelector('input')?.focus();
@@ -90,8 +118,8 @@ const Navigation = () => {
       <motion.nav
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
+        transition={{ duration: duration.enter }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${scrolled
           ? 'bg-dark-card/95 backdrop-blur-md border-b border-neon-green/20 shadow-lg'
           : 'bg-transparent'
           }`}
@@ -109,7 +137,7 @@ const Navigation = () => {
               <motion.span
                 className="w-10 h-10 bg-gradient-to-br from-neon-green to-neon-blue rounded-lg flex items-center justify-center"
                 whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: duration.enter }}
               >
                 <Code className="text-dark-bg" size={20} />
               </motion.span>
@@ -138,7 +166,7 @@ const Navigation = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
+              transition={{ duration: duration.fast, delay: 0.05 }}
               className="hidden lg:flex items-center gap-4 bg-dark-card/50 px-4 py-2 rounded-lg border border-neon-green/20"
             >
               <div className="flex items-center gap-2">
@@ -168,7 +196,7 @@ const Navigation = () => {
                       <button
                         key={mode.id}
                         onClick={() => setPersona(mode.id)}
-                        className={`p-2 rounded-md transition-all duration-300 relative group ${persona === mode.id
+                        className={`p-2 rounded-md transition-all duration-200 relative group ${persona === mode.id
                           ? 'bg-neon-green text-dark-bg shadow-[0_0_10px_rgba(0,255,136,0.3)]'
                           : 'text-gray-400 hover:text-white hover:bg-white/5'
                           }`}
@@ -194,13 +222,16 @@ const Navigation = () => {
                 return (
                   <motion.button
                     key={item.path}
+                    aria-label={item.label}
+                    title={item.label}
+                    aria-current={isActive ? "page" : undefined}
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 * index }}
+                    transition={{ duration: duration.fast, delay: 0.02 * index }}
                     onClick={() => handleNavigation(item.path)}
                     whileHover={{ y: -2, scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className={`relative flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-sm transition-colors duration-300 ${isActive
+                    className={`relative flex min-h-[44px] items-center gap-2 px-4 py-2 rounded-lg font-mono text-sm transition-colors duration-200 ${isActive
                       ? `${item.color} bg-gradient-to-r from-neon-green/10 to-neon-blue/10 border border-neon-green/30`
                       : 'text-gray-400 hover:text-neon-green hover:bg-neon-green/5'
                       }`}
@@ -226,7 +257,7 @@ const Navigation = () => {
               aria-label="Open terminal"
               aria-keyshortcuts="Control+K"
               title="Terminal (Ctrl+K)"
-              className="p-2 rounded-lg text-gray-400 hover:text-neon-green hover:bg-neon-green/5 transition-colors"
+              className="p-3 rounded-lg text-gray-400 hover:text-neon-green hover:bg-neon-green/5 transition-colors"
             >
               <Terminal size={18} />
             </button>
@@ -238,7 +269,7 @@ const Navigation = () => {
               onClick={toggleMenu}
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isOpen}
-              className="md:hidden p-2 text-gray-400 hover:text-neon-green transition-colors relative"
+              className="md:hidden p-2.5 text-gray-400 hover:text-neon-green transition-colors relative"
             >
               <AnimatePresence mode="wait">
                 {isOpen ? (
@@ -290,7 +321,7 @@ const Navigation = () => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: duration.base }}
-              className="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-dark-card border-l border-neon-green/20 p-6"
+              className="absolute right-0 top-0 h-full overflow-y-auto overscroll-contain w-80 max-w-[85vw] bg-dark-card border-l border-neon-green/20 p-6"
             >
               <div className="flex items-center justify-between mb-8 mt-16">
                 <h2 className="text-xl font-display font-bold text-neon-green">Navigation</h2>
@@ -307,13 +338,16 @@ const Navigation = () => {
                   return (
                     <motion.button
                       key={item.path}
+                    aria-label={item.label}
+                    title={item.label}
+                    aria-current={isActive ? "page" : undefined}
                       initial={{ opacity: 0, x: 50 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * stagger }}
+                      transition={{ duration: duration.fast, delay: index * stagger / 2 }}
                       onClick={() => handleNavigation(item.path)}
                       whileHover={{ x: 5, scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className={`w-full flex items-center gap-4 p-4 rounded-lg font-mono transition-colors duration-300 ${isActive
+                      className={`w-full flex items-center gap-4 p-4 rounded-lg font-mono transition-colors duration-200 ${isActive
                         ? `${item.color} bg-gradient-to-r from-neon-green/10 to-neon-blue/10 border border-neon-green/20`
                         : 'text-gray-400 hover:text-neon-green hover:bg-neon-green/5'
                         }`}
@@ -352,28 +386,48 @@ const Navigation = () => {
         )}
       </AnimatePresence>
 
+      {minimized && (
+        <button
+          type="button"
+          onClick={openTerminal}
+          aria-label="Restore terminal"
+          className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-lg border border-neon-green/40 bg-dark-card px-4 py-3 font-mono text-sm text-neon-green shadow-lg hover:border-neon-green"
+        >
+          <Terminal size={16} /> Terminal
+        </button>
+      )}
       <dialog
         ref={terminalRef}
         aria-label="Terminal"
         onClick={(event) => event.target === event.currentTarget && closeTerminal()}
-        className="m-auto w-[min(42rem,calc(100vw-2rem))] max-h-[80vh] p-0 rounded-lg bg-dark-card text-white border border-neon-green/30 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        onCancel={() => setExpanded(false)}
+        className={`m-auto max-w-none max-h-[96dvh] p-0 rounded-lg bg-dark-card text-white border border-neon-green/30 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm motion-safe:transition-[width] motion-safe:duration-200 ${
+          expanded ? 'w-[96vw]' : 'w-[min(42rem,calc(100vw-2rem))]'
+        }`}
       >
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-neon-green/20">
-          <div className="w-3 h-3 rounded-full bg-red-500"></div>
-          <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-          <div className="w-3 h-3 rounded-full bg-green-500"></div>
-          <span className="ml-3 text-xs font-mono text-gray-400">Esc to close</span>
-          <button
-            type="button"
-            onClick={closeTerminal}
-            aria-label="Close terminal"
-            className="ml-auto p-1 rounded text-gray-400 hover:text-neon-green transition-colors"
-          >
-            <X size={18} />
-          </button>
+        <div className="flex items-center h-12 px-2 border-b border-neon-green/20">
+          <div role="group" aria-label="Window controls" className="group flex">
+            {controls.map(({ label, color, Icon, action }) => (
+              <button
+                key={color}
+                type="button"
+                onClick={action}
+                aria-label={label}
+                title={label}
+                className="grid place-items-center h-10 w-10 sm:h-7 sm:w-7 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              >
+                <span className={`grid place-items-center w-4 h-4 sm:w-3.5 sm:h-3.5 rounded-full text-black/75 shadow-inner motion-safe:transition-transform active:scale-90 ${color}`}>
+                  <Icon aria-hidden="true" size={10} strokeWidth={3} className="motion-safe:transition-opacity duration-150 sm:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(pointer:coarse)]:opacity-100" />
+                </span>
+              </button>
+            ))}
+          </div>
+          <span className="ml-auto mr-2 text-xs font-mono text-gray-400">Esc to close</span>
         </div>
         <Shell
-          className="h-[min(24rem,60vh)] p-4"
+          className={`p-4 motion-safe:transition-[height] motion-safe:duration-200 ${
+            expanded ? 'h-[calc(96dvh-3rem-2px)]' : 'h-[min(24rem,60dvh)]'
+          }`}
           intro={<p className="text-gray-400">Type <span className="text-neon-green">help</span> to see what I can do.</p>}
           onNavigate={closeTerminal}
           onExit={closeTerminal}

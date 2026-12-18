@@ -1,15 +1,40 @@
+# Dependencies, builds and test output
 node_modules/
 .next/
+.next-dev/
+out/
 dist/
+coverage/
+playwright-report/
+test-results/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+
+# Local configuration and credentials
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+.vercel/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Local agent context and planning notes
+.agents/
+.codex/
+.claude/
+.cursor/
+CLAUDE_CODE_ANIMATION_SPRINT.md
+
+# Editors, local data and backups
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
 data/users.json
 *.backup
 test-email.js
-out/
-next-env.d.ts
-*.tsbuildinfo
-.next-dev

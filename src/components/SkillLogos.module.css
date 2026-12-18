@@ -1,0 +1,45 @@
+.logos {
+  display: flex;
+  gap: clamp(.55rem, 1.35vw, 1rem);
+  flex-wrap: wrap;
+  position: relative;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: clamp(3.25rem, 8vw, 4.25rem);
+  aspect-ratio: 1;
+  background: #101116;
+  border: 1px solid #ffffff18;
+  border-radius: .9rem;
+  transition: border-color .16s, background-color .16s;
+}
+.logo > svg { transition: transform 210ms cubic-bezier(.2,1.45,.45,1); }
+.logo:is(:hover,:focus) { border-color: var(--stone); background: #242132; }
+.tip {
+  position: absolute;
+  bottom: calc(100% + .75rem);
+  right: 0;
+  max-width: 65%;
+  padding: .35rem .6rem;
+  border-radius: .45rem;
+  color: #fff !important;
+  background: #101116;
+  font-size: .78rem;
+  line-height: 1.4;
+  pointer-events: none;
+  visibility: hidden;
+}
+.logo:focus .tip { visibility: visible; }
+@media (hover: hover) {
+  .logo:hover .tip { visibility: visible; }
+  .logos:has(.logo:hover) .logo:not(:hover) .tip { visibility: hidden; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo:is(:hover,:focus) > svg { transform: translateY(-2px) scale(1.12); }
+  .logo:active > svg { transform: scale(.94); }
+}
+@media (max-width: 650px) {
+  .tip { bottom: auto; top: calc(100% + .25rem); max-width: 100%; z-index: 1; }
+  .logo > svg { width: 30px; height: 30px; }
+}

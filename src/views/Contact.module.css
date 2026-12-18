@@ -1,0 +1,59 @@
+.contact { position: relative; max-width: 54rem; margin: auto; }
+.contact h2 { font: 600 1.45rem var(--font-space), sans-serif; margin-bottom: 1.25rem; }
+.direct, .social {
+  border: 1px solid #00ff8836;
+  background: #191b1bf5;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: .65rem;
+  animation: enter .21s ease-out both;
+}
+.social { margin-top: 1.5rem; animation-delay: 50ms; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .85rem; }
+.mail, .place, .time, .contact a, .contact button { display: flex; align-items: center; gap: .9rem; }
+.contact a, .contact button {
+  --accent: #00ff88;
+  min-width: 0;
+  padding: 1.1rem;
+  background: #0a0c0c;
+  border: 1px solid #ffffff12;
+  border-radius: .55rem;
+  transition: transform 180ms ease-out, border-color 160ms, background-color 160ms;
+}
+.contact a { flex: 1; overflow-wrap: anywhere; }
+.contact svg { flex-shrink: 0; color: var(--accent, #ff65ab); transition: transform 220ms cubic-bezier(.24,1.45,.45,1); }
+.contact a > svg:last-child { margin-left: auto; width: 19px; }
+.contact small, .feedback { display: block; font-size: .8rem; color: #a8b3c2; }
+.contact strong { font-weight: 600; }
+.mail strong { font-size: clamp(.94rem, 2.6vw, 1.4rem); user-select: all; }
+.contact button { color: #00ff88; min-height: 44px; padding: .8rem 1rem; gap: .55rem; }
+.contact button svg { width: 18px; }
+.feedback { margin: .65rem 0 1.5rem; }
+.place { flex-wrap: wrap; border-top: 1px solid #ffffff19; padding-top: 1.25rem; }
+.time { margin-left: auto; color: #00ffff; font-size: .85rem; gap: .45rem; }
+.time svg { color: inherit; }
+.grid a:first-child, .grid a:nth-child(3) { --accent: #00ffff; }
+.grid a:last-child { --accent: #ff65ab; }
+.contact :is(a,button):is(:hover,:focus-visible) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, #0a0c0c);
+  transform: translateY(-3px);
+}
+.contact a:is(:hover,:focus-visible) svg:first-child { transform: rotate(-9deg) scale(1.13); }
+.contact a:is(:hover,:focus-visible) svg:last-child { transform: translate(3px,-3px); }
+.contact :is(a,button):active { transform: scale(.975); }
+@keyframes enter { from { opacity: 0; transform: translateY(9px); } }
+@media (max-width: 680px) {
+  .grid { grid-template-columns: 1fr; }
+  .mail { flex-direction: column; align-items: stretch; gap: .5rem; }
+  .mail button { justify-content: center; }
+  .contact a { gap: .5rem; padding: .85rem; }
+  .mail a > svg:last-child { display: none; }
+  .mail strong { font-size: clamp(.85rem, 3.5vw, .96rem); }
+  .time { margin-left: 2.4rem; }
+  .place { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact *, .contact :is(a,button):is(:hover,:focus-visible,:active), .contact a:is(:hover,:focus-visible) svg {
+    animation: none; transition: none; transform: none !important;
+  }
+}

@@ -1,5 +1,6 @@
+import { useMotionPreference } from './useMotionPreference';
 import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useInView } from 'framer-motion';
 
 type CountUpProps = {
   value: string;
@@ -13,8 +14,8 @@ const STAT_VALUE_PATTERN = /^(\d+)(.*)$/;
  * suffix (for example, "22+"). Motion-sensitive visitors receive the final
  * value immediately.
  */
-const CountUp = ({ value, duration = 650 }: CountUpProps) => {
-  const prefersReducedMotion = useReducedMotion();
+const CountUp = ({ value, duration = 260 }: CountUpProps) => {
+  const prefersReducedMotion = useMotionPreference();
   const elementRef = useRef<HTMLSpanElement>(null);
   const isInView = useInView(elementRef, { once: true, amount: 0.7 });
 

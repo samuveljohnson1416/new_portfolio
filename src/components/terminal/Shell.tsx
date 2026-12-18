@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import { services } from '../../constants/services';
 import resumeData from '../../constants/resumeData.json';
 import { caseStudies } from '../../constants/caseStudies';
 import { PERSONAS, usePersona } from '../../context/PersonaContext';
@@ -22,6 +23,7 @@ const HELP: [string, string][] = [
   ['open <project>', 'read a case study'],
   ['experience', 'work history'],
   ['education', 'degrees'],
+  ['services', 'what I can build or review'],
   ['skills', 'tech I use'],
   ['socials', 'where to find me'],
   ['email', 'how to reach me'],
@@ -71,7 +73,7 @@ const Shell = ({ intro, className = '', onNavigate, onExit }: ShellProps) => {
   }, [entries]);
 
   const print = (command: string, output: ReactNode) =>
-    setEntries((current) => [...current, { id: nextId.current++, cwd, command, output }]);
+    setEntries((current) => [...current.slice(-49), { id: nextId.current++, cwd, command, output }]);
 
   const go = (path: string) => {
     router.push(path);
@@ -111,7 +113,7 @@ const Shell = ({ intro, className = '', onNavigate, onExit }: ShellProps) => {
         );
       case 'whoami': {
         const school = resumeData.education[0];
-        return `Samuvel Johnson. Full Stack Developer & Creative Problem Solver, studying IT at ${school.school} (${school.period}).`;
+        return `Samuvel Johnson. ${resumeData.basics.label}, studying IT at ${school.school} (${school.period}).`;
       }
       case 'ls':
         return (
@@ -168,6 +170,10 @@ const Shell = ({ intro, className = '', onNavigate, onExit }: ShellProps) => {
             ))}
           </ul>
         );
+      case 'services':
+        return <div className="space-y-2">{services.map(({ name, text }) => (
+          <p key={name}><span className="text-neon-green">{name}</span> — {text}</p>
+        ))}</div>;
       case 'skills':
         return (
           <ul>
@@ -232,7 +238,7 @@ const Shell = ({ intro, className = '', onNavigate, onExit }: ShellProps) => {
 
   const run = (raw: string) => {
     const command = raw.trim();
-    const pastCommands = command ? [...history, command] : history;
+    const pastCommands = command ? [...history.slice(-99), command] : history;
     setHistory(pastCommands);
     setHistoryIndex(null);
     setValue('');
@@ -309,6 +315,7 @@ const Shell = ({ intro, className = '', onNavigate, onExit }: ShellProps) => {
           aria-label="Terminal command"
           placeholder="type help"
           autoComplete="off"
+          maxLength={1024}
           autoCapitalize="off"
           spellCheck={false}
           className="flex-1 min-w-0 bg-transparent text-white text-base sm:text-sm placeholder:text-gray-600 caret-neon-green focus:outline-none"
