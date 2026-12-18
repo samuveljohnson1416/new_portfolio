@@ -20,9 +20,16 @@
 .foot a { min-height:44px; justify-content:center; min-width:44px }
 .foot div { gap:.15rem }
 .foot a:hover,.heading span,.job p { color:var(--mint) }
-.art { position:relative; aspect-ratio:1; background:radial-gradient(ellipse,#0d392f,transparent 70%); pointer-events:none }
-.art:before,.visual:before { content:''; position:absolute; inset:0; background:radial-gradient(#88fede50 1px,transparent 1.4px) center/20px 20px; mask-image:radial-gradient(ellipse,#000 35%,transparent 73%) }
-.art canvas { width:100%; position:absolute; transform:rotate(-17deg) }
+.art {
+  position:relative;
+  aspect-ratio:1;
+  isolation:isolate;
+  background:linear-gradient(135deg,#89ffdc,#ecfff9 51%,#30ffad 85%);
+  mix-blend-mode:screen;
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,black 56%,transparent 99%);
+}
+.art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 100%; mix-blend-mode:multiply; transform:scale(1.24); filter:contrast(1.35) }
+.visual:before { content:''; position:absolute; inset:0; background:radial-gradient(#88fede50 1px,transparent 1.4px) center/20px 20px; mask-image:radial-gradient(ellipse,#000 35%,transparent 73%) }
 .chapter { padding:clamp(3rem,7vw,7rem) 0; border-top:1px solid #20312c }
 .heading { font-size:clamp(2.1rem,6vw,5rem); margin-bottom:clamp(2rem,5vw,4rem); letter-spacing:-.055em }
 .heading span { font-weight:400; font-size:.76em }
@@ -42,12 +49,12 @@
   .stack article { position:sticky; top:calc(90px + var(--offset)) }
 }
 @keyframes read { from { transform:scaleX(0) } to { transform:scaleX(1) } }
-@keyframes turn { to { transform:translateY(18%) rotate(75deg) scale(.78); opacity:.12 } }
+@keyframes drift { to { transform:translateY(12%) scale(.94); opacity:.25 } }
 @keyframes enter { from { transform:translateY(30px); opacity:.3 } to { transform:none; opacity:1 } }
 @supports (animation-timeline:view()) {
   @media(prefers-reduced-motion:no-preference) {
     .progress { position:fixed; inset:0 0 auto; z-index:60; height:3px; background:linear-gradient(90deg,var(--mint),cyan); transform-origin:left; animation:read linear both; animation-timeline:scroll(root) }
-    .art canvas { animation:turn linear both; animation-timeline:view(); animation-range:exit 0% exit 100% }
+    .art { animation:drift linear both; animation-timeline:view(); animation-range:exit 0% exit 100% }
     .heading,.job,.visual svg { animation:enter linear both; animation-timeline:view(); animation-range:entry 0% cover 22% }
   }
 }

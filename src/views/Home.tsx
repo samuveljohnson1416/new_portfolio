@@ -10,7 +10,7 @@ import AboutCards from '../components/AboutCards';
 import ResumeChooser from '../components/ResumeChooser';
 import Services from '../components/Services';
 import MagneticButton from '../components/motion/MagneticButton';
-import Knot from '../components/Knot';
+import Image from 'next/image';
 import resume from '../constants/resumeData.json';
 import { ContactContent } from './Contact';
 import styles from './Scroll.module.css';
@@ -71,7 +71,9 @@ export default function Home() {
           <button onClick={() => router.push('/#resume')}>View resume</button>
         </div>
       </div>
-      <div className={styles.art} aria-hidden="true"><Knot/></div>
+      <div className={styles.art}>
+        <Image src="/portrait.webp" alt="Halftone portrait of Samuvel Johnson" width={900} height={1200} unoptimized priority />
+      </div>
       <div className={styles.foot}>
         <a href="#about"><ArrowDown size={17}/> Scroll to explore</a>
         <div>
